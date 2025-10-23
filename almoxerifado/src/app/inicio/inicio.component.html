@@ -1,0 +1,17 @@
+<div class="home-container">
+  <header>
+    <h1>Sistema de Controle de Estoque</h1>
+    <div class="user-info">
+      <span>Bem-vindo, {{ currentUser?.name }}</span>
+      <button (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <h2>Menu Principal</h2>
+    <div class="menu-buttons">
+      <button (click)="navigateToProduto()">Cadastro de Produto</button>
+      <button (click)="navigateToEstoque()">Gestão de Estoque</button>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,102 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "Administrador",
+      "password": "123456",
+      "name": "Administrador"
+    },
+    {
+      "id": "2",
+      "username": "Usuário",
+      "password": "123456",
+      "name": "Usuário"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "name": "Chave de fenda reta",
+      "description": "Chave de fenda com ponta reta para parafusos simples",
+      "category": "Chaves de fenda",
+      "stock": 50,
+      "minStock": 10,
+      "unit": "unidade",
+      "variations": [
+        {
+          "size": "500g",
+          "material": "Aço carbono"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Bucha plástica",
+      "description": "Bucha para fixação em paredes",
+      "category": "Fixadores",
+      "stock": 70,
+      "minStock": 5,
+      "unit": "unidade",
+      "variations": [
+        {
+          "size": "6mm",
+          "type": "Imantada"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Serra tico-tico",
+      "description": "Serra elétrica para cortes curvos e detalhados",
+      "category": "Serrarias",
+      "stock": 10,
+      "minStock": 8,
+      "unit": "unidade",
+      "variations": [
+        {
+          "size": "200mm",
+          "material": "Aço inox"
+        }
+      ]
+    },
+    {
+      "id": "15f0",
+      "name": "Trena de aço",
+      "description": "Fita métrica para medições precisas",
+      "category": "Medição",
+      "stock": 47,
+      "minStock": 2,
+      "unit": "unidade",
+      "variations": []
+    }
+  ],
+  "movements": [
+    {
+      "id": "1",
+      "productId": 1,
+      "type": "entrada",
+      "quantity": 50,
+      "date": "2024-01-15",
+      "user": "admin",
+      "reason": "Compra inicial"
+    },
+    {
+      "id": "2",
+      "productId": 2,
+      "type": "entrada",
+      "quantity": 30,
+      "date": "2024-01-15",
+      "user": "admin",
+      "reason": "Compra inicial"
+    },
+    {
+      "id": "3",
+      "productId": 3,
+      "type": "entrada",
+      "quantity": 25,
+      "date": "2024-01-15",
+      "user": "admin",
+      "reason": "Compra inicial"
+    }
+  ]
+}
