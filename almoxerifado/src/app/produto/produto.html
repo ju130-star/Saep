@@ -2,8 +2,8 @@
   <h2>Cadastro de Produto</h2>
 
   <div class="actions">
-    <button (click)="showAddForm()">Novo Produto</button>
-    <button (click)="goBack()">Voltar</button>
+    <button class="btn-primary" (click)="showAddForm()">Novo Produto</button>
+    <button class="btn-secondary" (click)="goBack()">Voltar</button>
   </div>
 
   <div class="search">
@@ -38,8 +38,8 @@
         <input type="text" [(ngModel)]="productForm.unit" name="unit" required>
       </div>
       <div class="form-actions">
-        <button type="submit">Salvar</button>
-        <button type="button" (click)="cancelForm()">Cancelar</button>
+        <button type="submit" class="btn-primary">Salvar</button>
+        <button type="button" class="btn-secondary" (click)="cancelForm()">Cancelar</button>
       </div>
     </form>
   </div>
@@ -63,9 +63,9 @@
         <td>{{ product.stock }}</td>
         <td>{{ product.minStock }}</td>
         <td>
-          <button (click)="editProduct(product)"> Editar</button>
-          <button (click)="showMovementFormForProduct(product)">📦 Movimentar</button>
-          <button (click)="deleteProduct(product)"> Excluir</button>
+          <button class="btn-edit" (click)="editProduct(product)">✒️Editar</button>
+          <button class="btn-move" (click)="showMovementFormForProduct(product)">📦 Movimentar</button>
+          <button class="btn-delete" (click)="deleteProduct(product)">🗑️Excluir</button>
         </td>
       </tr>
     </tbody>
@@ -94,8 +94,8 @@
         <textarea [(ngModel)]="movementReason" name="movementReason" required></textarea>
       </div>
       <div class="form-actions">
-        <button type="submit">Registrar Alteração</button>
-        <button type="button" (click)="cancelMovementForm()">Cancelar</button>
+        <button type="submit" class="btn-primary">Registrar Alteração</button>
+        <button type="button" class="btn-secondary" (click)="cancelMovementForm()">Cancelar</button>
       </div>
     </form>
   </div>

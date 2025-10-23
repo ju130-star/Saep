@@ -3,15 +3,23 @@
     <h1>Sistema de Controle de Estoque</h1>
     <div class="user-info">
       <span>Bem-vindo, {{ currentUser?.name }}</span>
-      <button (click)="logout()">Logout</button>
+      <button class="logout-btn" (click)="logout()">Logout</button>
     </div>
   </header>
 
   <main>
     <h2>Menu Principal</h2>
-    <div class="menu-buttons">
-      <button (click)="navigateToProduto()">Cadastro de Produto</button>
-      <button (click)="navigateToEstoque()">Gestão de Estoque</button>
+    <div class="menu-cards">
+      <div class="menu-card" (click)="navigateToProduto()">
+        <span class="card-icon">📦</span>
+        <h3>Cadastro de Produto</h3>
+        <p>Gerencie os produtos do estoque de forma rápida e segura.</p>
+      </div>
+      <div class="menu-card" (click)="navigateToEstoque()">
+        <span class="card-icon">📊</span>
+        <h3>Gestão de Estoque</h3>
+        <p>Acompanhe entradas, saídas e níveis de estoque facilmente.</p>
+      </div>
     </div>
   </main>
 </div>

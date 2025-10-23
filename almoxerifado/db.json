@@ -16,21 +16,6 @@
   "products": [
     {
       "id": "1",
-      "name": "Chave de fenda reta",
-      "description": "Chave de fenda com ponta reta para parafusos simples",
-      "category": "Chaves de fenda",
-      "stock": 50,
-      "minStock": 10,
-      "unit": "unidade",
-      "variations": [
-        {
-          "size": "500g",
-          "material": "Aço carbono"
-        }
-      ]
-    },
-    {
-      "id": "2",
       "name": "Bucha plástica",
       "description": "Bucha para fixação em paredes",
       "category": "Fixadores",
@@ -41,6 +26,21 @@
         {
           "size": "6mm",
           "type": "Imantada"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Chave de fenda reta",
+      "description": "Chave de fenda com ponta reta para parafusos simples",
+      "category": "Chaves de fenda",
+      "stock": 52,
+      "minStock": 10,
+      "unit": "unidade",
+      "variations": [
+        {
+          "size": "500g",
+          "material": "Aço carbono"
         }
       ]
     },
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "id": "15f0",
+      "id": "4",
       "name": "Trena de aço",
       "description": "Fita métrica para medições precisas",
       "category": "Medição",
@@ -73,7 +73,7 @@
   "movements": [
     {
       "id": "1",
-      "productId": 1,
+      "productId": "2",
       "type": "entrada",
       "quantity": 50,
       "date": "2024-01-15",
@@ -82,7 +82,7 @@
     },
     {
       "id": "2",
-      "productId": 2,
+      "productId": "1",
       "type": "entrada",
       "quantity": 30,
       "date": "2024-01-15",
@@ -91,12 +91,22 @@
     },
     {
       "id": "3",
-      "productId": 3,
+      "productId": "3",
       "type": "entrada",
       "quantity": 25,
       "date": "2024-01-15",
       "user": "admin",
       "reason": "Compra inicial"
+    },
+    {
+      "id": "4",
+      "productId": "2",
+      "type": "entrada",
+      "quantity": 2,
+      "date": "2025-10-23",
+      "user": "Usuário",
+      "reason": ""
     }
   ]
 }
+

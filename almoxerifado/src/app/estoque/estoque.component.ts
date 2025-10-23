@@ -49,6 +49,7 @@ export class EstoqueComponent implements OnInit {
     this.loadMovements();
   }
 
+  // Carrega produtos e já ordena pelo nome
   loadproduto() {
     this.http
       .get<Produto[]>('http://localhost:3012/produtoloadproduto')
@@ -57,6 +58,7 @@ export class EstoqueComponent implements OnInit {
       });
   }
 
+  // Carrega movimentações e ordena por data decrescente
   loadMovements() {
     this.http.get<Movement[]>('http://localhost:3012/movements').subscribe((movements) => {
       this.movements = movements.sort(
@@ -65,8 +67,13 @@ export class EstoqueComponent implements OnInit {
     });
   }
 
-  selectProduto(Produto: Produto) {
-    this.selectedProduto = Produto;
+  // Retorna produtos sempre em ordem alfabética
+  get produtos(): Produto[] {
+    return this.produtoloadproduto.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  selectProduto(produto: Produto) {
+    this.selectedProduto = produto;
     this.alertMessage = '';
   }
 
@@ -77,6 +84,7 @@ export class EstoqueComponent implements OnInit {
     }
 
     const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+
     const movement: Movement = {
       ProdutoId: this.selectedProduto!.id,
       type: this.movementType,
@@ -86,9 +94,7 @@ export class EstoqueComponent implements OnInit {
       reason: this.reason,
     };
 
-    // Register movement
     this.http.post('http://localhost:3012/movements', movement).subscribe(() => {
-      // Update Produto Estoque
       const newEstoque =
         this.movementType === 'entrada'
           ? this.selectedProduto!.Estoque + this.quantity
@@ -105,7 +111,7 @@ export class EstoqueComponent implements OnInit {
           this.quantity = 0;
           this.reason = '';
 
-          // Check for low Estoque alert
+          // Alerta estoque baixo
           if (newEstoque <= this.selectedProduto!.minEstoque) {
             this.alertMessage = `Alerta: Estoque baixo para ${
               this.selectedProduto!.name
@@ -116,15 +122,12 @@ export class EstoqueComponent implements OnInit {
   }
 
   getProdutoName(id: number): string {
-    const Produto = this.produtoloadproduto.find((p) => p.id === id);
-    return Produto ? Produto.name : 'Produto não encontrado';
+    const produto = this.produtoloadproduto.find((p) => p.id === id);
+    return produto ? produto.name : 'Produto não encontrado';
   }
 
-  get produtos(): Produto[] {
-    return this.produtoloadproduto;
-  }
-
+  // Botão Voltar
   goBack() {
-    this.router.navigate(['/home']);
+    this.router.navigate(['/inicio']); // Ajuste para a rota correta da tela inicial
   }
 }

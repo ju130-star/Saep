@@ -1,16 +1,19 @@
-<div class="Estoque-management">
+<div class="estoque-management">
   <h2>Gestão de Estoque</h2>
 
-  <button (click)="goBack()">Voltar</button>
+  <button class="btn-secondary" (click)="goBack()">Voltar</button>
 
   <div class="alert" *ngIf="alertMessage">{{ alertMessage }}</div>
 
   <div class="product-list">
     <h3>Produtos (ordenados alfabeticamente)</h3>
     <ul>
-      <li *ngFor="let produto of produtos" (click)="selectProduto(produto)" [class.selected]="selectedProduto?.id === produto.id">
+      <li *ngFor="let produto of produtos" (click)="selectProduto(produto)"
+        [class.selected]="selectedProduto?.id === produto.id">
         <strong>{{ produto.name }}</strong> - Estoque: {{ produto.Estoque }} {{ produto.unit }}
-        <span *ngIf="produto.Estoque <= produto.minEstoque" class="low-estoque"> (Estoque Baixo)</span>
+        <span *ngIf="produto.Estoque <= produto.minEstoque" class="low-estoque">
+          (Estoque Baixo)
+        </span>
       </li>
     </ul>
   </div>
@@ -25,19 +28,25 @@
           <option value="saida">Saída</option>
         </select>
       </div>
+
       <div class="form-group">
         <label>Quantidade:</label>
         <input type="number" [(ngModel)]="quantity" name="quantity" min="1" required>
       </div>
+
       <div class="form-group">
         <label>Data:</label>
         <input type="date" [(ngModel)]="movementDate" name="movementDate" required>
       </div>
+
       <div class="form-group">
         <label>Motivo:</label>
         <textarea [(ngModel)]="reason" name="reason" required></textarea>
       </div>
-      <button type="submit">Registrar Movimentação</button>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Registrar Movimentação</button>
+      </div>
     </form>
   </div>
 
@@ -45,7 +54,10 @@
     <h3>Histórico de Movimentações</h3>
     <ul>
       <li *ngFor="let movement of movements">
-        <strong>{{ movement.type === 'entrada' ? 'Entrada' : 'Saída' }}</strong> de {{ movement.quantity }} unidades do produto "{{ getProdutoName(movement.ProdutoId) }}" em {{ movement.date }} por {{ movement.user }} - Motivo: {{ movement.reason }}
+        <strong>{{ movement.type === 'entrada' ? 'Entrada' : 'Saída' }}</strong>
+        de {{ movement.quantity }} unidades do produto
+        "{{ getProdutoName(movement.ProdutoId) }}" em {{ movement.date }} por {{ movement.user }} -
+        Motivo: {{ movement.reason }}
       </li>
     </ul>
   </div>

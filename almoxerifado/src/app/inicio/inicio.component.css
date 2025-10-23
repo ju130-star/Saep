@@ -1,44 +1,113 @@
+/* Container principal */
 .home-container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 30px 25px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #e8fdfb;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 128, 128, 0.15);
+  text-align: center;
 }
 
+/* Cabeçalho */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
-  border-bottom: 1px solid #ccc;
-  padding-bottom: 10px;
+  margin-bottom: 40px;
+  border-bottom: 2px solid #a6e3dc;
+  padding-bottom: 15px;
+}
+
+header h1 {
+  color: #006d66;
+  font-size: 28px;
+  font-weight: 700;
 }
 
 .user-info {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 15px;
+  font-weight: 600;
+  color: #004c46;
 }
 
-button {
+.logout-btn {
   padding: 8px 16px;
-  background-color: #007bff;
-  color: white;
+  background-color: #2bbbad;
   border: none;
-  border-radius: 3px;
+  border-radius: 8px;
+  color: white;
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-button:hover {
-  background-color: #0056b3;
+.logout-btn:hover {
+  background-color: #1f8f86;
+  transform: scale(1.05);
 }
 
-.menu-buttons {
+/* Menu principal */
+main h2 {
+  color: #006d66;
+  margin-bottom: 25px;
+  font-size: 24px;
+}
+
+/* Cards do menu */
+.menu-cards {
   display: flex;
-  gap: 20px;
   justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
 }
 
-.menu-buttons button {
-  padding: 15px 30px;
-  font-size: 16px;
+.menu-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 25px 20px;
+  width: 250px;
+  box-shadow: 0 4px 12px rgba(43, 187, 173, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(43, 187, 173, 0.3);
+  background-color: #d8f9f4;
+}
+
+.card-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.menu-card h3 {
+  color: #006d66;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.menu-card p {
+  color: #004c46;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  .menu-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-card {
+    width: 80%;
+    margin-bottom: 20px;
+  }
 }
